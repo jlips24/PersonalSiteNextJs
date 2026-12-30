@@ -5,7 +5,6 @@ export default function AboutMe() {
         <section className="terminal" aria-labelledby="about-heading" id="about">
             <div className="terminal-bar">
                 <div className="terminal-lights" aria-hidden="true"><span /><span /><span /></div>
-                <span className="terminal-shell" aria-hidden="true">zsh</span>
             </div>
             <div className="terminal-content">
                 <p className="terminal-command"><span aria-hidden="true">❯ </span> Jake.info<span className="terminal-caret" aria-hidden="true" /></p>
