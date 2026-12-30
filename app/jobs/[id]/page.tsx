@@ -1,51 +1,19 @@
-"use client"
-
-import { useEffect, useState } from "react"
-import JobExperience from "@/app/types/job"
 import LinkContainer from "@/app/types/linkContainer"
 import Image from "next/image"
+import { notFound } from "next/navigation"
+import jobsJson from "../../../jobs.json"
 
-function JobDisplay({ job_id }: {job_id: number}) {
-    const [jobData, setJobData] = useState<JobExperience | null>(null)
-    const [isLoading, setLoading] = useState(true)
-    const [error, setError] = useState<string | null>(null)
-    
-    useEffect(() => {
-        fetch('/api/get_job?id='.concat(job_id.toString()))
-        .then((res) => {
-            if (!res.ok) {
-                throw new Error('Failed to fetch job data')
-            }
-            return res.json();
-        })
-        .then((data) => {
-            if (data.error) {
-                throw new Error(data.error)
-            }
-            console.log(data)
-            setJobData(data[0])
-            setLoading(false)
-        })
-        .catch((error: Error) => {
-            setError(error.message)
-        })
-        .finally(() => setLoading(false))
-    }, [job_id])
+export const dynamicParams = false
 
-    if (isLoading) return (
-        <div className="d-flex justify-content-center">
-            <div className="spinner-border" role="status">
-                <span className="visually-hidden">Loading...</span>
-            </div>
-        </div>
-    )
+export function generateStaticParams() {
+    return jobsJson.filter((job) => !job.hidden).map((job) => ({ id: String(job.id) }))
+}
 
-    if (error) return <h1>{error}</h1>
+export default async function Job({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params
+    const jobData = jobsJson.find((job) => !job.hidden && String(job.id) === id)
+    if (!jobData) notFound()
 
-    if (!jobData || jobData.hidden) return (
-        <h1>The requested job does not exist.</h1>
-    )
-    
     return (
         <>
         <div className="container text-light-gray">
@@ -87,10 +55,4 @@ function JobDisplay({ job_id }: {job_id: number}) {
         </div>
         </>
     )
-}
-
-export default function Job({ params }: { params: { id: number } }) {
-    return <div className="container">
-        <JobDisplay job_id={params.id} />
-    </div>
 }
