@@ -162,12 +162,12 @@ img { max-width: 100%; height: auto; }
 }
 /* Small, opt-in motion: content remains visible without animation support. */
 @keyframes portfolio-enter {
-    from { opacity: .7; translate: 0 12px; }
+    from { opacity: 0; translate: 0 28px; }
     to { opacity: 1; translate: 0 0; }
 }
 
 @keyframes portfolio-scroll-enter {
-    from { opacity: .8; translate: 0 12px; }
+    from { opacity: .2; translate: 0 24px; }
     to { opacity: 1; translate: 0 0; }
 }
 
@@ -176,13 +176,14 @@ img { max-width: 100%; height: auto; }
     .terminal,
     .job-header-text,
     .job-image {
-        animation: portfolio-enter 380ms cubic-bezier(.2,.7,.25,1) both;
+        animation: portfolio-enter 850ms cubic-bezier(.22,.61,.36,1) both;
     }
 
-    .intro-content > h1 { animation-delay: 45ms; }
-    .intro-role, .job-image { animation-delay: 90ms; }
-    .intro-location, .terminal { animation-delay: 135ms; }
-    .intro-actions { animation-delay: 180ms; }
+    .intro-content > h1 { animation-delay: 110ms; }
+    .intro-role, .job-image { animation-delay: 220ms; }
+    .terminal { animation-delay: 260ms; }
+    .intro-location { animation-delay: 320ms; }
+    .intro-actions { animation-delay: 420ms; }
     .intro-actions:focus-within, .terminal:focus-within { animation: none; }
 
     .button {
@@ -227,12 +228,12 @@ img { max-width: 100%; height: auto; }
 
     /* Progressive enhancement for browsers supporting scroll-driven animations.
        Older browsers display every card normally, without requiring JavaScript. */
-    @supports (animation-timeline: view()) and (animation-range: entry 0% entry 70%) {
+    @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
         .career-card, .elsewhere-card {
-            animation: portfolio-scroll-enter linear both;
+            animation: portfolio-scroll-enter cubic-bezier(.22,.61,.36,1) both;
             animation-duration: auto;
             animation-timeline: view();
-            animation-range: entry 0% entry 70%;
+            animation-range: entry 0% entry 90%;
         }
         .career-card:focus-within, .elsewhere-card:focus-visible {
             animation: none;
