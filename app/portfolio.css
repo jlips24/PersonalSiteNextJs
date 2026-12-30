@@ -160,6 +160,86 @@ img { max-width: 100%; height: auto; }
     .profile-data > div { grid-template-columns: 1fr; gap: 0; }
     .career-date { font-size: 11px; gap: 4px; }
 }
+/* Small, opt-in motion: content remains visible without animation support. */
+@keyframes portfolio-enter {
+    from { opacity: .7; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes portfolio-scroll-enter {
+    from { opacity: .8; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .intro-content > *,
+    .terminal,
+    .job-header-text,
+    .job-image {
+        animation: portfolio-enter 380ms cubic-bezier(.2,.7,.25,1) both;
+    }
+
+    .intro-content > h1 { animation-delay: 45ms; }
+    .intro-role, .job-image { animation-delay: 90ms; }
+    .intro-location, .terminal { animation-delay: 135ms; }
+    .intro-actions { animation-delay: 180ms; }
+    .intro-actions:focus-within, .terminal:focus-within { animation: none; }
+
+    .button {
+        transition: background-color 160ms ease, color 160ms ease,
+            border-color 160ms ease, transform 160ms ease;
+    }
+
+    .career-card, .elsewhere-card {
+        transition: border-color 160ms ease, background-color 160ms ease,
+            transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .nav-links a, .footer-links a, .career-card h3 a {
+        transition: color 160ms ease;
+    }
+
+    .button > span[aria-hidden="true"], .text-link > span[aria-hidden="true"],
+    .terminal-links a > span[aria-hidden="true"], .elsewhere-arrow,
+    .job-links a > span[aria-hidden="true"] {
+        display: inline-block;
+        transition: transform 180ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .button:hover { transform: translateY(-2px); }
+        .career-card:hover, .elsewhere-card:hover {
+            transform: translateY(-3px);
+            background: var(--surface-raised);
+            box-shadow: 0 8px 22px #090d1038;
+        }
+
+        .button:hover > span[aria-hidden="true"],
+        .text-link:hover > span[aria-hidden="true"],
+        .terminal-links a:hover > span[aria-hidden="true"],
+        .elsewhere-card:hover .elsewhere-arrow,
+        .job-links a:hover > span[aria-hidden="true"] {
+            transform: translate(3px, -2px);
+        }
+        .button-primary:hover > span[aria-hidden="true"] { transform: translateY(3px); }
+        .back-link:hover > span[aria-hidden="true"] { transform: translateX(-3px); }
+    }
+
+    /* Progressive enhancement for browsers supporting scroll-driven animations.
+       Older browsers display every card normally, without requiring JavaScript. */
+    @supports (animation-timeline: view()) and (animation-range: entry 0% entry 70%) {
+        .career-card, .elsewhere-card {
+            animation: portfolio-scroll-enter linear both;
+            animation-duration: auto;
+            animation-timeline: view();
+            animation-range: entry 0% entry 70%;
+        }
+        .career-card:focus-within, .elsewhere-card:focus-visible {
+            animation: none;
+        }
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; }
