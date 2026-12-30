@@ -60,20 +60,25 @@ img { max-width: 100%; height: auto; }
 .terminal-bar h2,.terminal-shell { color: var(--muted); font: 400 12px/1.4 var(--mono); letter-spacing: 0; }
 .terminal-shell { justify-self: end; color: var(--quiet); }
 .terminal-content { font: 400 14px/1.8 var(--mono); padding: 24px clamp(18px,3vw,32px); }
-.terminal-command { color: var(--text); padding-bottom: 15px; }
-.terminal-command > span:first-child { color: var(--accent); }
-.terminal-caret { display: inline-block; width: 8px; height: 13px; background: var(--accent); margin-left: 9px; vertical-align: -2px; }
-.profile-data { margin: 0; display: grid; gap: 8px; }
-.profile-data > div { display: grid; grid-template-columns: 108px 1fr; min-width: 0; gap: 12px; }
-.profile-data dt { color: var(--quiet); }
-.profile-data dt::after { content: ":"; color: var(--accent); }
-.profile-data dd { color: var(--text); margin: 0; min-width: 0; }
-.interest-list { display:flex; gap: 6px 7px; flex-wrap: wrap; padding: 2px 0 0; margin:0; list-style:none; }
-.interest-list li { color: var(--muted); font-size: 12px; border: 1px solid var(--border); border-radius: 4px; padding: 2px 7px; }
-.terminal-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; border-top: 1px solid var(--border); padding-top: 16px; margin-top: 20px; }
-.terminal-link-label { color: var(--quiet); flex-basis: 100%; font-size: 12px; }
-.terminal-links a { color: var(--accent-light); }
-.terminal-links a:hover { text-decoration: underline; }
+.terminal-command {
+    display: flex; align-items: center; min-height: 1.8em; color: var(--text);
+    font-variant-ligatures: none;
+}
+.terminal-prompt { color: var(--accent); margin-right: 1ch; flex: none; }
+.terminal-input { display: block; flex: none; white-space: nowrap; overflow: hidden; }
+.terminal-caret { display: block; flex: none; width: .8ch; height: 1.1em; background: var(--accent); }
+.terminal-typing-caret { opacity: 0; }
+.terminal-output { margin-top: 3px; overflow-wrap: anywhere; }
+.terminal-punctuation { color: var(--quiet); }
+.profile-data { margin: 0; padding-left: 2ch; }
+.profile-data > div { min-width: 0; }
+.profile-data dt, .profile-data dd { display: inline; margin: 0; }
+.profile-data dt { color: var(--accent-light); }
+.profile-data dd { color: var(--text); }
+.terminal-links-command, .terminal-idle-command { margin-top: 12px; }
+.terminal-link-value { overflow-wrap: normal; }
+.terminal-links a { color: var(--accent-light); text-decoration: underline; text-decoration-color: #de8f6e55; text-underline-offset: 3px; }
+.terminal-links a:hover, .terminal-links a:focus-visible { text-decoration-color: currentColor; }
 .experience-section,.elsewhere-section { border-top: 1px solid var(--border); padding-block: 39px 60px; scroll-margin-top: 24px; }
 .section-heading { display:flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 34px; }
 .section-heading h2 { font-size: clamp(29px,4vw,47px); margin-top: 7px; }
@@ -129,8 +134,7 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 900px) {
     .site-shell { width: calc(100% - 48px); }
     .intro-grid { gap: 24px; padding-block: 48px 54px; }
-    .profile-data > div { grid-template-columns: 1fr; gap: 0; }
-    .profile-data { gap: 10px; }
+
 }
 @media (max-width: 760px) {
     .site-shell { width: calc(100% - 32px); }
@@ -140,7 +144,7 @@ img { max-width: 100%; height: auto; }
     .desktop-break { display:none; }
     .intro-role { margin-top: 20px; }
     .terminal-content { padding: 20px; }
-    .profile-data > div { grid-template-columns: minmax(90px, 24%) 1fr; gap: 9px; }
+
     .section-heading { flex-direction: column; align-items:start; gap: 8px; margin-bottom: 22px; }
     .career-item { grid-template-columns: 1fr; gap: 8px; padding: 0 0 20px 24px; }
     .career-date { padding: 4px 0 0; display:flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -157,7 +161,7 @@ img { max-width: 100%; height: auto; }
     .nav-links { gap: 12px; }
     .nav-links a { font-size: 13px; }
     .terminal-content { padding: 16px; }
-    .profile-data > div { grid-template-columns: 1fr; gap: 0; }
+
     .career-date { font-size: 11px; gap: 4px; }
 }
 /* Small, opt-in motion: content remains visible without animation support. */
@@ -171,7 +175,60 @@ img { max-width: 100%; height: auto; }
     to { opacity: 1; translate: 0 0; }
 }
 
+/* Terminal playback uses fixed-height rows; only their visual contents change. */
+@keyframes terminal-type-info {
+    from { width: 0; }
+    to { width: 9ch; }
+}
+
+@keyframes terminal-type-links {
+    from { width: 0; }
+    to { width: 10ch; }
+}
+
+@keyframes terminal-active-caret {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes terminal-output-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes terminal-idle-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+    .terminal-info-command .terminal-input {
+        animation: terminal-type-info 360ms steps(9, end) 420ms both;
+    }
+    .terminal-info-command .terminal-typing-caret {
+        animation: terminal-active-caret 410ms steps(1, end) 420ms both;
+    }
+    .terminal-info-output { animation: terminal-output-in 210ms ease 830ms both; }
+
+    .terminal-links-command { animation: terminal-output-in 1ms step-end 1080ms both; }
+    .terminal-links-command .terminal-input {
+        animation: terminal-type-links 400ms steps(10, end) 1080ms both;
+    }
+    .terminal-links-command .terminal-typing-caret {
+        animation: terminal-active-caret 450ms steps(1, end) 1080ms both;
+    }
+    .terminal-links { animation: terminal-output-in 210ms ease 1530ms both; }
+
+    .terminal-idle-command { animation: terminal-output-in 1ms step-end 1760ms both; }
+    .terminal-idle-caret { animation: terminal-idle-blink 1s step-end 1760ms 5; }
+
+    /* Tabbing into the terminal reveals everything immediately. */
+    .terminal:focus-within .terminal-command,
+    .terminal:focus-within .terminal-input,
+    .terminal:focus-within .terminal-output,
+    .terminal:focus-within .terminal-caret { animation: none; }
+
+
     .intro-content > *,
     .terminal,
     .job-header-text,
@@ -201,7 +258,7 @@ img { max-width: 100%; height: auto; }
     }
 
     .button > span[aria-hidden="true"], .text-link > span[aria-hidden="true"],
-    .terminal-links a > span[aria-hidden="true"], .elsewhere-arrow,
+    .elsewhere-arrow,
     .job-links a > span[aria-hidden="true"] {
         display: inline-block;
         transition: transform 180ms ease;
@@ -217,7 +274,6 @@ img { max-width: 100%; height: auto; }
 
         .button:hover > span[aria-hidden="true"],
         .text-link:hover > span[aria-hidden="true"],
-        .terminal-links a:hover > span[aria-hidden="true"],
         .elsewhere-card:hover .elsewhere-arrow,
         .job-links a:hover > span[aria-hidden="true"] {
             transform: translate(3px, -2px);
