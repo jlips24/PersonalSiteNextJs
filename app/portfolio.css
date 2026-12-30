@@ -187,8 +187,8 @@ img { max-width: 100%; height: auto; }
 }
 
 @keyframes terminal-active-caret {
-    from { opacity: 1; }
-    to { opacity: 0; }
+    0%, 98% { opacity: 1; }
+    100% { opacity: 0; }
 }
 
 @keyframes terminal-output-in {
@@ -197,30 +197,32 @@ img { max-width: 100%; height: auto; }
 }
 
 @keyframes terminal-idle-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
+    0%, 49%, 100% { opacity: 1; }
+    50%, 99% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    /* Backwards fill conceals unrevealed text, but completed lines return to
+       their normal visible styles instead of retaining an animation frame. */
     .terminal-info-command .terminal-input {
-        animation: terminal-type-info 360ms steps(9, end) 420ms both;
+        animation: terminal-type-info 900ms steps(9, end) 700ms backwards;
     }
     .terminal-info-command .terminal-typing-caret {
-        animation: terminal-active-caret 410ms steps(1, end) 420ms both;
+        animation: terminal-active-caret 1160ms linear 700ms backwards;
     }
-    .terminal-info-output { animation: terminal-output-in 210ms ease 830ms both; }
+    .terminal-info-output { animation: terminal-output-in 480ms ease-out 1860ms backwards; }
 
-    .terminal-links-command { animation: terminal-output-in 1ms step-end 1080ms both; }
+    .terminal-links-command { animation: terminal-output-in 200ms ease-out 2600ms backwards; }
     .terminal-links-command .terminal-input {
-        animation: terminal-type-links 400ms steps(10, end) 1080ms both;
+        animation: terminal-type-links 1000ms steps(10, end) 2800ms backwards;
     }
     .terminal-links-command .terminal-typing-caret {
-        animation: terminal-active-caret 450ms steps(1, end) 1080ms both;
+        animation: terminal-active-caret 1260ms linear 2800ms backwards;
     }
-    .terminal-links { animation: terminal-output-in 210ms ease 1530ms both; }
+    .terminal-links { animation: terminal-output-in 480ms ease-out 4060ms backwards; }
 
-    .terminal-idle-command { animation: terminal-output-in 1ms step-end 1760ms both; }
-    .terminal-idle-caret { animation: terminal-idle-blink 1s step-end 1760ms 5; }
+    .terminal-idle-command { animation: terminal-output-in 200ms ease-out 4720ms backwards; }
+    .terminal-idle-caret { animation: terminal-idle-blink 1s linear 4920ms 5; }
 
     /* Tabbing into the terminal reveals everything immediately. */
     .terminal:focus-within .terminal-command,
