@@ -92,16 +92,15 @@ img { max-width: 100%; height: auto; }
 .date-separator { display:block; color: var(--quiet); }
 .career-dot { width: 10px; height: 10px; background: var(--accent); border-radius: 100%; box-shadow: 0 0 0 4px var(--background); position: absolute; top: 31px; left: 4px; }
 .current-date { color: var(--accent-light); }
-.career-card { border: 1px solid var(--border); border-radius: 9px; background: var(--surface); padding: 23px 28px; min-width: 0; transition: border-color 150ms ease; }
-.career-card:focus-within,.career-card:hover { border-color: var(--accent); }
+.career-card { display: block; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); padding: 23px 28px; min-width: 0; transition: border-color 150ms ease; }
+.career-card:focus-visible,.career-card:hover { border-color: var(--accent); }
 .career-heading { display:flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items:center; margin-bottom: 15px; }
 .employer-logo { max-width: min(180px, 100%); height: auto; object-fit: contain; object-position: left center; }
 .current-badge { color: var(--accent-light); background: #de8f6e10; border: 1px solid #de8f6e68; border-radius: 4px; padding: 3px 9px; font: 12px/1.6 var(--mono); }
 .career-card h3 { font-size: clamp(21px,2.6vw,29px); letter-spacing:-.03em; }
-.career-card h3 a:hover { color: var(--accent-light); }
 .career-location { color: var(--quiet); margin-top: 5px; font-size: 13px; }
 .career-description { color: var(--muted); max-width: 67ch; font-size: 15px; margin-top: 13px; }
-.text-link { color: var(--accent-light); display:inline-flex; align-items:center; gap: 8px; padding: 8px 0; font-size: 14px; font-weight: 600; margin-top: 8px; }
+.text-link, .career-card-cta { color: var(--accent-light); display:inline-flex; align-items:center; gap: 8px; padding: 8px 0; font-size: 14px; font-weight: 600; margin-top: 8px; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .elsewhere-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
 .elsewhere-card { position:relative; border:1px solid var(--border); background: var(--surface); border-radius: 9px; padding: 26px; transition: border-color 150ms ease; }
@@ -255,12 +254,12 @@ img { max-width: 100%; height: auto; }
             border-color 160ms ease, transform 160ms ease;
     }
 
-    .career-card, .elsewhere-card {
+    .elsewhere-card {
         transition: border-color 160ms ease, background-color 160ms ease,
             transform 180ms ease, box-shadow 180ms ease;
     }
 
-    .nav-links a, .footer-links a, .career-card h3 a {
+    .nav-links a, .footer-links a {
         transition: color 160ms ease;
     }
 
@@ -273,7 +272,7 @@ img { max-width: 100%; height: auto; }
 
     @media (hover: hover) and (pointer: fine) {
         .button:hover { transform: translateY(-2px); }
-        .career-card:hover, .elsewhere-card:hover {
+        .elsewhere-card:hover {
             transform: translateY(-3px);
             background: var(--surface-raised);
             box-shadow: 0 8px 22px #090d1038;
