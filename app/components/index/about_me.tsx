@@ -4,7 +4,7 @@ import aboutMe from '@/about_me.json'
 const profile = aboutMe.info.filter(item => item.response_type === 'text')
 
 const links = [
-    { label: 'Email', href: 'mailto:jlips@bu.edu' },
+    { label: 'Email', href: 'mailto:jake_lipson@yahoo.com' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jakelipson/' },
     { label: 'GitHub', href: 'https://github.com/jlips24' },
 ]
