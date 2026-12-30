@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
@@ -6,9 +7,9 @@ export default function Footer() {
         <div className="container">
             <footer className="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-secondary">
                 <div className="col-md-4 d-flex align-items-center">
-                    <a href="/" className="mb-3 me-2 mb-md-0 mt-2 text-secondary text-decoration-none lh-1 fw-lighter">
+                    <Link href="/" className="mb-3 me-2 mb-md-0 mt-2 text-secondary text-decoration-none lh-1 fw-lighter">
                         J L
-                    </a>
+                    </Link>
                     <span className="mb-3 mt-2 mb-md-0 text-secondary fw-lighter">© {currentYear} Jake Lipson</span>
                 </div>
                 <ul className="nav col-md-4 justify-content-end list-unstyled d-flex">
