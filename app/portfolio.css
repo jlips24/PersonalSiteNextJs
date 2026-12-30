@@ -210,24 +210,29 @@ img { max-width: 100%; height: auto; }
     .terminal-info-command .terminal-typing-caret {
         animation: terminal-active-caret 1160ms linear 700ms backwards;
     }
-    .terminal-info-output { animation: terminal-output-in 480ms ease-out 1860ms backwards; }
+    .terminal-info-output > p, .profile-data > div {
+        animation: terminal-output-in 360ms ease-out backwards;
+        animation-delay: calc(1860ms + var(--terminal-line, 0) * 110ms);
+    }
 
-    .terminal-links-command { animation: terminal-output-in 200ms ease-out 2600ms backwards; }
+    .terminal-links-command { animation: terminal-output-in 200ms ease-out 3050ms backwards; }
     .terminal-links-command .terminal-input {
-        animation: terminal-type-links 1000ms steps(10, end) 2800ms backwards;
+        animation: terminal-type-links 1000ms steps(10, end) 3250ms backwards;
     }
     .terminal-links-command .terminal-typing-caret {
-        animation: terminal-active-caret 1260ms linear 2800ms backwards;
+        animation: terminal-active-caret 1260ms linear 3250ms backwards;
     }
-    .terminal-links { animation: terminal-output-in 480ms ease-out 4060ms backwards; }
+    .terminal-links { animation: terminal-output-in 480ms ease-out 4510ms backwards; }
 
-    .terminal-idle-command { animation: terminal-output-in 200ms ease-out 4720ms backwards; }
-    .terminal-idle-caret { animation: terminal-idle-blink 1s linear 4920ms 5; }
+    .terminal-idle-command { animation: terminal-output-in 200ms ease-out 5170ms backwards; }
+    .terminal-idle-caret { animation: terminal-idle-blink 1s linear 5370ms 5; }
 
     /* Tabbing into the terminal reveals everything immediately. */
     .terminal:focus-within .terminal-command,
     .terminal:focus-within .terminal-input,
     .terminal:focus-within .terminal-output,
+    .terminal:focus-within .terminal-info-output > p,
+    .terminal:focus-within .profile-data > div,
     .terminal:focus-within .terminal-caret { animation: none; }
 
 

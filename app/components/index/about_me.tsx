@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import aboutMe from '@/about_me.json'
 
 const profile = aboutMe.info.filter(item => item.response_type === 'text')
@@ -34,7 +35,7 @@ export default function AboutMe() {
                     <p className="terminal-punctuation" aria-hidden="true">{'{'}</p>
                     <dl className="profile-data">
                         {profile.map((item, index) => (
-                            <div key={item.prompt}>
+                            <div key={item.prompt} style={{ '--terminal-line': index + 1 } as CSSProperties}>
                                 <dt>{JSON.stringify(item.prompt)}<span className="terminal-punctuation">: </span></dt>
                                 <dd>
                                     {formatValue(item.prompt, String(item.response))}
@@ -43,7 +44,7 @@ export default function AboutMe() {
                             </div>
                         ))}
                     </dl>
-                    <p className="terminal-punctuation" aria-hidden="true">{'}'}</p>
+                    <p className="terminal-punctuation" aria-hidden="true" style={{ '--terminal-line': profile.length + 1 } as CSSProperties}>{'}'}</p>
                 </div>
 
                 <p className="terminal-command terminal-links-command">
