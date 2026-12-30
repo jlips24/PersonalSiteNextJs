@@ -42,7 +42,13 @@ img { max-width: 100%; height: auto; }
 .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--accent-light); font: 500 .74rem/1.5 var(--mono); letter-spacing: .095em; }
 .signal-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 4px #de8f6e22; }
 .intro h1 { font-size: clamp(62px, 8vw, 120px); line-height: .9; letter-spacing: -.075em; font-weight: 650; margin-top: 25px; color: var(--text); }
-.intro h1 span,.accent { color: var(--accent); }
+.accent { color: var(--accent); }
+.name-word { display: inline-block; white-space: nowrap; }
+.name-letter {
+    display: inline-block;
+    rotate: var(--rest-angle);
+    transform-origin: 50% 85%;
+}
 .intro-role { font-size: clamp(28px, 3.4vw, 43px); letter-spacing: -.045em; line-height: 1.2; font-weight: 500; margin-top: 29px; }
 .intro-location { color: var(--muted); font-size: 18px; margin-top: 7px; }
 .intro-actions { display:flex; gap: 10px; flex-wrap: wrap; margin-top: 29px; }
@@ -199,7 +205,51 @@ img { max-width: 100%; height: auto; }
     50%, 99% { opacity: 0; }
 }
 
+/* Ballistic arcs: quadratic acceleration under gravity, with two progressively
+   smaller rebounds calculated from restitution 0.24. Each letter is released
+   at the same time and retains a small, individually chosen resting tilt. */
+@keyframes name-gravity-fall {
+    0% {
+        translate: 0 calc(-1 * var(--drop-height));
+        rotate: var(--release-angle);
+        animation-timing-function: cubic-bezier(.3333,0,.6667,.3333);
+    }
+    62.688% {
+        translate: 0 0;
+        rotate: calc(var(--rest-angle) - var(--release-angle) * .22);
+        animation-timing-function: cubic-bezier(.3333,.6667,.6667,1);
+    }
+    77.733% {
+        translate: 0 calc(-.0576 * var(--drop-height));
+        rotate: calc(var(--rest-angle) + var(--release-angle) * .15);
+        animation-timing-function: cubic-bezier(.3333,0,.6667,.3333);
+    }
+    92.778% {
+        translate: 0 0;
+        rotate: calc(var(--rest-angle) - var(--release-angle) * .05);
+        animation-timing-function: cubic-bezier(.3333,.6667,.6667,1);
+    }
+    96.389% {
+        translate: 0 calc(-.00331776 * var(--drop-height));
+        rotate: var(--rest-angle);
+        animation-timing-function: cubic-bezier(.3333,0,.6667,.3333);
+    }
+    100% {
+        translate: 0 0;
+        rotate: var(--rest-angle);
+    }
+}
+@keyframes name-drop-opacity {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+    .name-letter {
+        animation: name-gravity-fall var(--drop-duration) linear 110ms backwards,
+            name-drop-opacity 180ms ease-out 110ms backwards;
+    }
+
     /* Backwards fill conceals unrevealed text, but completed lines return to
        their normal visible styles instead of retaining an animation frame. */
     .terminal-info-command .terminal-input {
@@ -234,14 +284,13 @@ img { max-width: 100%; height: auto; }
     .terminal:focus-within .terminal-caret { animation: none; }
 
 
-    .intro-content > *,
+    .intro-content > :not(h1),
     .terminal,
     .job-header-text,
     .job-image {
         animation: portfolio-enter 850ms cubic-bezier(.22,.61,.36,1) both;
     }
 
-    .intro-content > h1 { animation-delay: 110ms; }
     .intro-role, .job-image { animation-delay: 220ms; }
     .terminal { animation-delay: 260ms; }
     .intro-location { animation-delay: 320ms; }
