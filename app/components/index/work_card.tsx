@@ -2,6 +2,10 @@ import JobExperience from '@/app/types/job'
 import Link from 'next/link'
 import Image from 'next/image'
 
+function shortDate(date: string) {
+    return date.replace(/^([A-Za-z]{3})[A-Za-z]*,?\s+(\d{4})$/, '$1 $2')
+}
+
 export default function WorkCard({ job }: { job: JobExperience }) {
     if (job.hidden) return null
 
@@ -9,7 +13,9 @@ export default function WorkCard({ job }: { job: JobExperience }) {
         <li className="career-item">
             <div className="career-date">
                 <span className="career-dot" aria-hidden="true" />
-                {job.start_date}<span className="date-separator" aria-hidden="true">—</span><span className={job.end_date === 'Present' ? 'current-date' : ''}>{job.end_date}</span>
+                <span>{shortDate(job.start_date)}</span>
+                <span className="date-separator">–</span>
+                <span className={job.end_date === 'Present' ? 'current-date' : ''}>{shortDate(job.end_date)}</span>
             </div>
             <Link className="career-card" href={`/jobs/${job.id}`} aria-label={`${job.title} at ${job.employer}`}>
                 <div className="career-heading">

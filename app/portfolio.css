@@ -84,12 +84,12 @@ img { max-width: 100%; height: auto; }
 .section-heading h2 { font-size: clamp(29px,4vw,47px); margin-top: 7px; }
 .section-note { color: var(--muted); font-size: 15px; }
 .career-timeline { list-style: none; padding: 0; margin: 0; }
-.career-item { display:grid; grid-template-columns: minmax(155px, 21%) 1fr; padding: 0 0 17px; gap: 24px; position: relative; }
+.career-item { display:grid; grid-template-columns: minmax(182px, 21%) 1fr; padding: 0 0 17px; gap: 24px; position: relative; }
 .career-item:last-child { padding-bottom: 0; }
 .career-item::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; border-left: 1px solid var(--border); }
 .career-item:last-child::before { bottom: auto; height: 36px; }
-.career-date { font: 400 12px/1.9 var(--mono); color: var(--muted); padding: 24px 0 0 26px; position: relative; }
-.date-separator { display:block; color: var(--quiet); }
+.career-date { display: flex; align-items: flex-start; gap: 6px; white-space: nowrap; font: 400 12px/1.9 var(--mono); color: var(--muted); padding: 24px 0 0 26px; position: relative; }
+.date-separator { color: var(--quiet); }
 .career-dot { width: 10px; height: 10px; background: var(--accent); border-radius: 100%; box-shadow: 0 0 0 4px var(--background); position: absolute; top: 31px; left: 4px; }
 .current-date { color: var(--accent-light); }
 .career-card { display: block; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); padding: 23px 28px; min-width: 0; transition: border-color 150ms ease; }
@@ -146,11 +146,10 @@ img { max-width: 100%; height: auto; }
 
     .section-heading { flex-direction: column; align-items:start; gap: 8px; margin-bottom: 22px; }
     .career-item { grid-template-columns: 1fr; gap: 8px; padding: 0 0 20px 24px; }
-    .career-date { padding: 4px 0 0; display:flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .career-date { padding: 4px 0 0; align-items: center; gap: 6px; }
     .career-dot { left: -20px; top: 11px; }
     .career-item:last-child::before { height: 17px; }
     .career-card { padding: 19px 17px; }
-    .date-separator { display:inline; }
     .elsewhere-grid,.job-header,.job-body { grid-template-columns:1fr; gap: 20px; }
     .job-header { padding-block: 5px 25px; }
     .job-body { padding-block: 25px; }
