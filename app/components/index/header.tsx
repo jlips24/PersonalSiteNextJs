@@ -1,18 +1,16 @@
-"use client"
-
 export default function Header() {
     return (
-        <div className="container p-5 mb-4 g-3 text-tangerine bg-dark">
-            <div className="row align-items-center">
-                <div className="col-5 text-end">
-                    <h1 className="display-3-custom fw-lighter">Jake Lipson</h1>
-                </div>
-                <div className="col-7">
-                    <h1 className="display-5-custom fw-bold">
-                        {"I'm a software engineer based out of New York City."}
-                    </h1>
+        <section className="intro" aria-labelledby="intro-title">
+            <div className="intro-content">
+                <p className="eyebrow"><span className="signal-dot" aria-hidden="true" /> HELLO, WORLD.</p>
+                <h1 id="intro-title">Jake <br className="desktop-break" />Lipson<span>.</span></h1>
+                <p className="intro-role">Software engineer<span className="accent">.</span></p>
+                <p className="intro-location">Based in New York City.</p>
+                <div className="intro-actions">
+                    <a href="#experience" className="button button-primary">Explore my work <span aria-hidden="true">↓</span></a>
+                    <a href="https://github.com/jlips24" className="button button-outline">GitHub <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
-        </div>
+        </section>
     )
 }
