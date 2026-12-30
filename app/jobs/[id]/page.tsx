@@ -15,7 +15,7 @@ export default async function Job({ params }: { params: Promise<{ id: string }> 
     if (!jobData) notFound()
 
     return (
-        <>
+        <div className="container">
         <div className="container text-light-gray">
             <Image 
                 src={"/images/job_headers/".concat(jobData.employer, ".jpg")}
@@ -53,6 +53,6 @@ export default async function Job({ params }: { params: Promise<{ id: string }> 
                 </div>
             </div>
         </div>
-        </>
+        </div>
     )
 }
